@@ -1,5 +1,5 @@
 {
-  "count": 111,
+  "count": 112,
   "pages": [
     {
       "title": "關於 JN",
@@ -263,6 +263,33 @@
       "slug": "astro-starlight-article-schema-og-image",
       "url": "/astro-starlight-article-schema-og-image/",
       "source": "src/content/docs/astro-starlight-article-schema-og-image.md"
+    },
+    {
+      "title": "Brave 與 ChatGPT Desktop 同時崩潰，檢查 earlyoom",
+      "description": "Linux 上 Brave 顯示 Aw, Snap! 或 61696，ChatGPT Desktop 同時重載時，用 earlyoom 日誌確認渲染程序是否在記憶體壓力下被終止。",
+      "date": "2026-12-01",
+      "status": "investigating",
+      "system": "linux-desktop",
+      "severity": "medium",
+      "tags": [
+        "brave",
+        "chatgpt",
+        "chromium",
+        "earlyoom",
+        "linux-desktop",
+        "swap"
+      ],
+      "aliases": [
+        "Aw Snap 61696",
+        "ChatGPT renderer killed 61696",
+        "earlyoom SIGTERM Chromium renderer"
+      ],
+      "related": [],
+      "category": "apps",
+      "section": "desktop",
+      "slug": "brave-chatgpt-earlyoom-renderer",
+      "url": "/brave-chatgpt-earlyoom-renderer/",
+      "source": "src/content/docs/brave-chatgpt-earlyoom-renderer.md"
     },
     {
       "title": "Brave 更新後外部連結開成另一個瀏覽器實例",
