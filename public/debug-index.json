@@ -1,5 +1,5 @@
 {
-  "count": 112,
+  "count": 113,
   "pages": [
     {
       "title": "關於 JN",
@@ -1409,6 +1409,31 @@
       "slug": "indieping-rss-byte-limit",
       "url": "/indieping-rss-byte-limit/",
       "source": "src/content/docs/indieping-rss-byte-limit.md"
+    },
+    {
+      "title": "IndiePing 反向連結通知指向 localhost",
+      "description": "NewsBlur 顯示 localhost:1313 時，比對閱讀器、IndiePing 與原站 RSS，找出 Hugo 預覽網址如何變成重複通知。",
+      "date": "2026-12-01",
+      "status": "investigating",
+      "system": "indieping",
+      "severity": "low",
+      "tags": [
+        "indieping",
+        "newsblur",
+        "rss",
+        "hugo"
+      ],
+      "aliases": [
+        "RSS link points to localhost",
+        "Hugo localhost 1313 RSS",
+        "NewsBlur 文章網址是 localhost"
+      ],
+      "related": [],
+      "category": "indieping",
+      "section": "web",
+      "slug": "indieping-rss-localhost-permalink",
+      "url": "/indieping-rss-localhost-permalink/",
+      "source": "src/content/docs/indieping-rss-localhost-permalink.md"
     },
     {
       "title": "IndiePing RSS parser 與 Node fetch 失敗",
