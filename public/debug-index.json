@@ -1,5 +1,5 @@
 {
-  "count": 113,
+  "count": 116,
   "pages": [
     {
       "title": "關於 JN",
@@ -863,6 +863,33 @@
       "source": "src/content/docs/cosmos-compose-recreate-duplicate-proxy-network.md"
     },
     {
+      "title": "Cosmos v0.24.1 啟動時跑去讀空的設定目錄",
+      "description": "Cosmos 升級後出現 mkdir /var/lib/cosmos 或只監聽預設 HTTP，檢查實際掛載並設定 COSMOS_CONFIG_FOLDER。",
+      "date": "2026-12-02",
+      "status": "fixed",
+      "system": "cosmos-server",
+      "severity": "high",
+      "tags": [
+        "cosmos",
+        "docker",
+        "reverse-proxy",
+        "configuration"
+      ],
+      "aliases": [
+        "mkdir /var/lib/cosmos/: read-only file system",
+        "COSMOS_CONFIG_FOLDER",
+        "Cosmos 忽略 /config"
+      ],
+      "related": [
+        "cosmos-http2-startup-nextproto-race"
+      ],
+      "category": "proxy",
+      "section": "server",
+      "slug": "cosmos-docker-config-folder-after-upgrade",
+      "url": "/cosmos-docker-config-folder-after-upgrade/",
+      "source": "src/content/docs/cosmos-docker-config-folder-after-upgrade.md"
+    },
+    {
       "title": "Cosmos HTTP1 正常、HTTP2 連線關閉：共用 Server 啟動競態",
       "description": "Cosmos 的 plain HTTP 與 TLS handoff 共用 Go HTTP Server，初始化次序可能讓 h2 協商成功卻沒有 HTTP2 handler。",
       "date": "2026-11-21",
@@ -971,6 +998,31 @@
       "slug": "docker-compose-wait-container-replaced",
       "url": "/docker-compose-wait-container-replaced/",
       "source": "src/content/docs/docker-compose-wait-container-replaced.md"
+    },
+    {
+      "title": "Docker image save 輸出到另一台主機時來源磁碟仍暴跌",
+      "description": "大型回復映像經 SSH 壓縮傳送時，來源 Docker daemon 可能先寫暫存，可改用遠端 registry 並驗證 manifest 與 blob。",
+      "date": "2026-12-02",
+      "status": "fixed",
+      "system": "docker",
+      "severity": "high",
+      "tags": [
+        "docker",
+        "docker-registry",
+        "disk-space",
+        "rollback"
+      ],
+      "aliases": [
+        "docker save daemon temporary disk",
+        "docker image save disk full ssh zstd",
+        "backup rollback image to private registry"
+      ],
+      "related": [],
+      "category": "containers",
+      "section": "server",
+      "slug": "docker-image-save-daemon-disk-pressure",
+      "url": "/docker-image-save-daemon-disk-pressure/",
+      "source": "src/content/docs/docker-image-save-daemon-disk-pressure.md"
     },
     {
       "title": "Docker logs 只顯示舊紀錄，dockerd 出現 json-file 解碼錯誤",
@@ -2772,6 +2824,32 @@
       "slug": "tailscale-dns-pihole-router",
       "url": "/tailscale-dns-pihole-router/",
       "source": "src/content/docs/tailscale-dns-pihole-router.md"
+    },
+    {
+      "title": "Temporal 的 PostgreSQL 複本改名後讀不到 schema 版本",
+      "description": "排查 Temporal 在複本上執行 schema migration 時出現 no rows in result set，核對 schema_version.db_name 與實際資料庫名稱。",
+      "date": "2026-12-02",
+      "status": "fixed",
+      "system": "temporal",
+      "severity": "high",
+      "tags": [
+        "temporal",
+        "postgresql",
+        "schema-migration",
+        "docker"
+      ],
+      "aliases": [
+        "error reading current schema version:sql: no rows in result set",
+        "Temporal schema_version db_name"
+      ],
+      "related": [
+        "postiz-temporal-worker-startup-orphan-process"
+      ],
+      "category": "database",
+      "section": "server",
+      "slug": "temporal-postgres-schema-version-after-clone",
+      "url": "/temporal-postgres-schema-version-after-clone/",
+      "source": "src/content/docs/temporal-postgres-schema-version-after-clone.md"
     },
     {
       "title": "Threads OAuth 被 redirect URI、Android App Link 或 user ID 阻擋",
