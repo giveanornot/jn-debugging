@@ -1,6 +1,32 @@
 {
-  "count": 116,
+  "count": 117,
   "pages": [
+    {
+      "title": "3D 列印機送料壓桿按住後仍拔不出線材",
+      "description": "送料齒輪附近的線材磨扁，壓輪已鬆開仍無法進退料時，檢查送料器內的斷料與出料孔。",
+      "date": "2026-12-02",
+      "status": "fixed",
+      "system": "FFF 3D printer extruder",
+      "severity": "low",
+      "tags": [
+        "3d-printing",
+        "extruder",
+        "filament-jam",
+        "bowden"
+      ],
+      "aliases": [
+        "擠出機打滑 退料卡住",
+        "壓桿按住仍拔不出線材",
+        "送料齒輪磨扁線材",
+        "extruder filament won't unload"
+      ],
+      "related": [],
+      "category": "3d-printing",
+      "section": "hardware",
+      "slug": "3d-printer-extruder-broken-filament-jam",
+      "url": "/3d-printer-extruder-broken-filament-jam/",
+      "source": "src/content/docs/3d-printer-extruder-broken-filament-jam.md"
+    },
     {
       "title": "關於 JN",
       "description": "JN debugging 的作者與維護者。",
