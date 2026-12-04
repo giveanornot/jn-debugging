@@ -1,5 +1,5 @@
 {
-  "count": 117,
+  "count": 118,
   "pages": [
     {
       "title": "3D 列印機送料壓桿按住後仍拔不出線材",
@@ -1164,6 +1164,31 @@
       "slug": "gnome-keyring-locked-brave-discord",
       "url": "/gnome-keyring-locked-brave-discord/",
       "source": "src/content/docs/gnome-keyring-locked-brave-discord.md"
+    },
+    {
+      "title": "Good POSSE 的 ZIP 匯出讓 Hugo 報 date 欄位重複",
+      "description": "從 Good POSSE 下載的 ZIP 可以解壓，但 Hugo 會拒絕重複的 YAML date。以實際建置和 manifest 圖片路徑核對備份。",
+      "date": "2026-12-04",
+      "status": "fixed",
+      "system": "static-publisher",
+      "severity": "medium",
+      "tags": [
+        "good-posse",
+        "hugo",
+        "yaml",
+        "zip",
+        "export"
+      ],
+      "aliases": [
+        "mapping key date already defined",
+        "Good POSSE 備份匯出"
+      ],
+      "related": [],
+      "category": "pwa",
+      "section": "web",
+      "slug": "good-posse-hugo-zip-export-duplicate-date",
+      "url": "/good-posse-hugo-zip-export-duplicate-date/",
+      "source": "src/content/docs/good-posse-hugo-zip-export-duplicate-date.md"
     },
     {
       "title": "Good POSSE 發布檢查顯示未命名空白短文但找不到貼文",
