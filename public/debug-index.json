@@ -1,5 +1,5 @@
 {
-  "count": 118,
+  "count": 119,
   "pages": [
     {
       "title": "3D 列印機送料壓桿按住後仍拔不出線材",
@@ -974,6 +974,30 @@
       "slug": "cosmos-letsencrypt-renewal-stale-domain",
       "url": "/cosmos-letsencrypt-renewal-stale-domain/",
       "source": "src/content/docs/cosmos-letsencrypt-renewal-stale-domain.md"
+    },
+    {
+      "title": "CSS 跑馬燈每輪結尾突然跳回起點",
+      "description": "用兩個等寬內容組接起 translateX(-50%) 的 CSS 跑馬燈，並在瀏覽器量測重播前後的位置。",
+      "date": "2026-12-06",
+      "status": "fixed",
+      "system": "CSS",
+      "severity": "low",
+      "tags": [
+        "css",
+        "animation",
+        "hugo"
+      ],
+      "aliases": [
+        "跑馬燈無縫循環",
+        "logo 跑馬燈跳回",
+        "translateX(-50%) marquee jumps"
+      ],
+      "related": [],
+      "category": "html",
+      "section": "web",
+      "slug": "css-marquee-jumps-at-loop-boundary",
+      "url": "/css-marquee-jumps-at-loop-boundary/",
+      "source": "src/content/docs/css-marquee-jumps-at-loop-boundary.md"
     },
     {
       "title": "雙機 ddclient 保留舊 A record 而持續更新失敗",
