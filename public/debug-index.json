@@ -1,5 +1,5 @@
 {
-  "count": 119,
+  "count": 120,
   "pages": [
     {
       "title": "3D 列印機送料壓桿按住後仍拔不出線材",
@@ -1537,6 +1537,31 @@
       "slug": "indieping-rss-byte-limit",
       "url": "/indieping-rss-byte-limit/",
       "source": "src/content/docs/indieping-rss-byte-limit.md"
+    },
+    {
+      "title": "IndiePing 把同頁留言的 RSS 永久連結合併",
+      "description": "RSS 以 URL fragment 區分同頁留言時，保留個別永久連結，並從舊紀錄的內容雜湊還原正確的反向連結。",
+      "date": "2026-12-07",
+      "status": "fixed",
+      "system": "indieping",
+      "severity": "medium",
+      "tags": [
+        "indieping",
+        "rss",
+        "url-fragment",
+        "sqlite"
+      ],
+      "aliases": [
+        "RSS fragment permalink",
+        "guestbook backlinks wrong title",
+        "留言簿反向連結標題錯配"
+      ],
+      "related": [],
+      "category": "indieping",
+      "section": "web",
+      "slug": "indieping-rss-fragment-permalink",
+      "url": "/indieping-rss-fragment-permalink/",
+      "source": "src/content/docs/indieping-rss-fragment-permalink.md"
     },
     {
       "title": "IndiePing 反向連結通知指向 localhost",
