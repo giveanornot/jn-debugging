@@ -1,5 +1,5 @@
 {
-  "count": 120,
+  "count": 121,
   "pages": [
     {
       "title": "3D 列印機送料壓桿按住後仍拔不出線材",
@@ -1026,6 +1026,34 @@
       "slug": "ddclient-redundant-hosts-stale-records",
       "url": "/ddclient-redundant-hosts-stale-records/",
       "source": "src/content/docs/ddclient-redundant-hosts-stale-records.md"
+    },
+    {
+      "title": "Docker Compose 啟動單一服務時喚醒舊的回復容器",
+      "description": "用 Compose labels 和啟動時間辨識被一併啟動的 Redis 或 Elasticsearch，並以容器名稱單獨啟動已建立的應用程式容器。",
+      "date": "2026-12-08",
+      "status": "fixed",
+      "system": "docker-compose",
+      "severity": "medium",
+      "tags": [
+        "docker",
+        "docker-compose",
+        "postiz",
+        "rollback"
+      ],
+      "aliases": [
+        "docker compose start starts rollback containers",
+        "com.docker.compose.service renamed container",
+        "Compose start Waiting 舊容器"
+      ],
+      "related": [
+        "postiz-fork-upgrade-responsive-layout",
+        "cosmos-compose-recreate-duplicate-proxy-network"
+      ],
+      "category": "containers",
+      "section": "server",
+      "slug": "docker-compose-start-revives-rollback-containers",
+      "url": "/docker-compose-start-revives-rollback-containers/",
+      "source": "src/content/docs/docker-compose-start-revives-rollback-containers.md"
     },
     {
       "title": "Docker Compose up --wait 遇到 No such container",
