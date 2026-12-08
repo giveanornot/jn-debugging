@@ -1,5 +1,5 @@
 {
-  "count": 122,
+  "count": 123,
   "pages": [
     {
       "title": "3D 列印機送料壓桿按住後仍拔不出線材",
@@ -1433,6 +1433,31 @@
       "slug": "hugo-no-js-progressive-enhancement",
       "url": "/hugo-no-js-progressive-enhancement/",
       "source": "src/content/docs/hugo-no-js-progressive-enhancement.md"
+    },
+    {
+      "title": "Hugo 新文章已上線，RSS 卻排進舊日期",
+      "description": "新頁可以開啟但找不到最新 RSS 項目時，從原始 XML 的連結與 pubDate 回查 Hugo front matter，再核對正式部署的 Git 分支。",
+      "date": "2026-12-08",
+      "status": "fixed",
+      "system": "hugo",
+      "severity": "low",
+      "tags": [
+        "hugo",
+        "rss",
+        "cloudflare-pages",
+        "front-matter"
+      ],
+      "aliases": [
+        "Hugo 新文章沒有出現在 RSS",
+        "Hugo RSS pubDate 沿用舊日期",
+        "Cloudflare Pages deployed but RSS not updated"
+      ],
+      "related": [],
+      "category": "static-sites",
+      "section": "web",
+      "slug": "hugo-rss-new-post-old-date",
+      "url": "/hugo-rss-new-post-old-date/",
+      "source": "src/content/docs/hugo-rss-new-post-old-date.md"
     },
     {
       "title": "Hugo Stack v4 Gallery 初始化錯誤",
