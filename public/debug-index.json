@@ -1,5 +1,5 @@
 {
-  "count": 121,
+  "count": 122,
   "pages": [
     {
       "title": "3D 列印機送料壓桿按住後仍拔不出線材",
@@ -2953,6 +2953,29 @@
       "slug": "tailscale-dns-pihole-router",
       "url": "/tailscale-dns-pihole-router/",
       "source": "src/content/docs/tailscale-dns-pihole-router.md"
+    },
+    {
+      "title": "Tailscale DNS 無法套用：resolvconf signature mismatch",
+      "description": "排查 NetworkManager 與 openresolv 覆寫 DNS，改用同一管理機制並驗證解析。",
+      "date": "2026-12-08",
+      "status": "fixed",
+      "system": "linux",
+      "severity": "medium",
+      "tags": [
+        "tailscale",
+        "networkmanager",
+        "dns",
+        "resolvconf"
+      ],
+      "aliases": [
+        "resolvconf signature mismatch"
+      ],
+      "related": [],
+      "category": "network",
+      "section": "server",
+      "slug": "tailscale-networkmanager-resolvconf-signature-mismatch",
+      "url": "/tailscale-networkmanager-resolvconf-signature-mismatch/",
+      "source": "src/content/docs/tailscale-networkmanager-resolvconf-signature-mismatch.md"
     },
     {
       "title": "Temporal 的 PostgreSQL 複本改名後讀不到 schema 版本",
