@@ -1,5 +1,5 @@
 {
-  "count": 123,
+  "count": 124,
   "pages": [
     {
       "title": "3D 列印機送料壓桿按住後仍拔不出線材",
@@ -3147,6 +3147,28 @@
       "slug": "ubuntu-sudo-rs-setuid-broken",
       "url": "/ubuntu-sudo-rs-setuid-broken/",
       "source": "src/content/docs/ubuntu-sudo-rs-setuid-broken.md"
+    },
+    {
+      "title": "Vesktop 無法啟動與舊 Vencord 元件",
+      "description": "Vesktop 啟動報 undefined reading get 時，備份 Vencord 元件並重抓；另檢查 Arch 自動啟動的舊路徑。",
+      "date": "2026-12-09",
+      "status": "fixed",
+      "system": "Vesktop / Vencord",
+      "severity": "low",
+      "tags": [
+        "vesktop",
+        "vencord",
+        "arch-linux"
+      ],
+      "aliases": [
+        "Vesktop Failed to start Cannot read properties of undefined reading get"
+      ],
+      "related": [],
+      "category": "apps",
+      "section": "desktop",
+      "slug": "vesktop-vencord-startup-error",
+      "url": "/vesktop-vencord-startup-error/",
+      "source": "src/content/docs/vesktop-vencord-startup-error.md"
     },
     {
       "title": "VSCodium Remote SSH 的 Codex extension 卡在送出中",
