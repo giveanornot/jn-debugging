@@ -1,5 +1,5 @@
 {
-  "count": 124,
+  "count": 125,
   "pages": [
     {
       "title": "3D 列印機送料壓桿按住後仍拔不出線材",
@@ -3328,6 +3328,31 @@
       "slug": "youtube-home-hidden-undistracted",
       "url": "/youtube-home-hidden-undistracted/",
       "source": "src/content/docs/youtube-home-hidden-undistracted.md"
+    },
+    {
+      "title": "ZMK Lily58 新增預留層後建置顯示 Missing ZMK Compat",
+      "description": "從 GitHub Actions 找到 keymap 第一行的 Devicetree 錯誤，沿用 Lily58 預設鍵位並加入 ZMK Studio 預留層。",
+      "date": "2026-12-10",
+      "status": "fixed",
+      "system": "ZMK",
+      "severity": "low",
+      "tags": [
+        "zmk",
+        "lily58",
+        "github-actions",
+        "devicetree"
+      ],
+      "aliases": [
+        "ZMK Studio 加號灰色",
+        "expected '/' or label reference",
+        "ZMK reserved layers"
+      ],
+      "related": [],
+      "category": "keyboards",
+      "section": "hardware",
+      "slug": "zmk-lily58-keymap-missing-compat",
+      "url": "/zmk-lily58-keymap-missing-compat/",
+      "source": "src/content/docs/zmk-lily58-keymap-missing-compat.md"
     }
   ]
 }
