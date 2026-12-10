@@ -15,6 +15,8 @@ aliases:
   - docker save daemon temporary disk
   - docker image save disk full ssh zstd
   - backup rollback image to private registry
+  - Docker build cache shared space
+  - archive stopped container writable layer
 ---
 
 ## 快速結論
@@ -43,3 +45,20 @@ docker system df
 ## 驗證
 
 這次 registry 的 manifest digest 與 push 回傳值一致，config 對應原 image ID，14 個 blob 的 SHA-256 與大小全部相符。保留 registry 資料並停止暫用服務。此階段驗證到映像封存完整，還原是否能啟動應搭配該版本的容器設定與資料備份另驗。
+
+## 更新前回收舊映像的空間
+
+如果空間是在拉新版映像時下降，先看哪份資料真的佔用這個檔案系統。用下列命令交叉比對。一次維護中，BuildKit 回報約 3.6 GB 可回收，其中只有約 11 MB 是獨佔資料。其餘與映像共用，單清建置快取只能清掉對應的快取紀錄。要估算移除舊映像的效益，可由 `UNIQUE SIZE` 選候選，實際回收量以 `df` 前後差為準。 [Docker 磁碟用量](https://docs.docker.com/reference/cli/docker/system/df/) · [BuildKit 快取用量](https://docs.docker.com/reference/cli/docker/buildx/du/)
+
+```sh
+docker system df -v
+docker buildx du
+docker ps -a --filter ancestor=OLD_IMAGE_ID
+docker diff STOPPED_CONTAINER
+```
+
+1. 確認要移除的容器已停止，並逐一核對引用同一 image ID 的執行中與已停止容器、全部 tag，以及掛載資料。保留可立即切回的上一版。
+2. 若舊容器的可寫層有需要保留的變更，先用 `docker commit` 封存該停用容器，再將產出的映像推到另一台主機的私人 registry。此時 manifest 的 config digest 應核對剛產生的 image ID。另將容器的 `docker inspect` 輸出存到有限制存取權的備份位置，以便還原掛載、網路與啟動參數。掛載檔案和資料庫仍要保留或單獨備份。 [Docker container commit 文件](https://docs.docker.com/reference/cli/docker/container/commit/)
+3. 逐一校驗 manifest、config 和 layer blob，再核對備份的容器設定。只移除已確認的停用容器與舊映像 tag，保留 volumes。重讀 `df`、確認現行服務健康後再重跑更新。
+
+一次後續維護中，三份舊回復映像連同可寫層已逐一驗證並存到離機 registry。移除原副本及可重建的舊工具鏈後，兩台來源主機共增加約 5.6 GiB 可用空間。前一次因空間不足中止的更新得以完成，新版 HTTP 入口與既有整合設定均已核對。三份舊容器的實際還原啟動未在這次維護中演練。

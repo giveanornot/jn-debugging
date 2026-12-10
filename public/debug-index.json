@@ -1094,7 +1094,9 @@
       "aliases": [
         "docker save daemon temporary disk",
         "docker image save disk full ssh zstd",
-        "backup rollback image to private registry"
+        "backup rollback image to private registry",
+        "Docker build cache shared space",
+        "archive stopped container writable layer"
       ],
       "related": [],
       "category": "containers",
