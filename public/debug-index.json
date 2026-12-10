@@ -201,7 +201,8 @@
       "aliases": [
         "Failed to open serial port",
         "ttyACM0 uucp",
-        "Serial Terminal Local echo"
+        "Serial Terminal Local echo",
+        "ZMK Studio Failed to open the serial port Permission denied"
       ],
       "related": [],
       "category": "permissions",

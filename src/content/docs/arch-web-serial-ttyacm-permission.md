@@ -15,6 +15,7 @@ aliases:
   - Failed to open serial port
   - ttyACM0 uucp
   - Serial Terminal Local echo
+  - ZMK Studio Failed to open the serial port Permission denied
 ---
 
 ## 快速結論
@@ -58,6 +59,21 @@ getfacl -p /dev/ttyACM0
 
 - 重加 ACL 後，瀏覽器收到 `External Reset` 和 Marlin 開機訊息，之後同一頁成功下達 G-code 並收到回應。
 - USB 再辨識後，原裝置 ACL 消失，瀏覽器再次出現同一錯誤。重加 ACL 後恢復。本例採用單次連線授權，長期權限設定未變更。
+
+## ZMK Studio：群組已加入但仍拒絕存取
+
+原生 ZMK Studio 也可能出現 `Failed to open the serial port: Permission denied`。另一案例中，`/dev/ttyACM0` 為 `root:uucp`、權限 `crw-rw----`，但登入程序沒有 `uucp`。可選擇將帳號加入裝置所屬群組：
+
+~~~bash
+ls -l /dev/ttyACM0
+id
+getent group uucp
+sudo usermod -aG uucp "$USER"
+~~~
+
+此設定會授予該帳號存取其他同群組序列埠的權限。新增群組後須完整登出再登入；只重開程式仍會繼承舊工作階段的群組。使用 `id` 和 `/proc/<程序PID>/status` 的 `Groups` 確認實際程序已取得權限。此案例已驗證新工作階段包含 `uucp`，但尚未確認 ZMK Studio 成功連線，不應視為端到端驗收完成。
+
+若 `usermod` 同時顯示 `/etc/nsswitch.conf: Non-text file.`，先確認帳號是否實際加入群組。本例檔案為 ASCII，但最後一行缺換行；補上結尾換行後的實際錯誤重測尚未進行，不應把此訊息當成群組更新失敗的證據。
 
 ## 下次先查
 
