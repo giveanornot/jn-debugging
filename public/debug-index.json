@@ -1,5 +1,5 @@
 {
-  "count": 125,
+  "count": 126,
   "pages": [
     {
       "title": "3D 列印機送料壓桿按住後仍拔不出線材",
@@ -290,6 +290,33 @@
       "slug": "astro-starlight-article-schema-og-image",
       "url": "/astro-starlight-article-schema-og-image/",
       "source": "src/content/docs/astro-starlight-article-schema-og-image.md"
+    },
+    {
+      "title": "ZMK 藍牙鍵盤從 Linux 休眠喚醒後重連失敗",
+      "description": "BlueZ 對已配對的 Lily58 回報 Authentication failure 時，核對重連紀錄、重建配對，並檢查 USB 藍牙接收器的喚醒能力。",
+      "date": "2026-12-10",
+      "status": "fixed",
+      "system": "Arch Linux",
+      "severity": "low",
+      "tags": [
+        "bluez",
+        "bluetooth",
+        "zmk",
+        "lily58",
+        "suspend"
+      ],
+      "aliases": [
+        "le-connection-abort-by-local",
+        "org.bluez.Reason.Authentication",
+        "藍牙鍵盤休眠後無法重連",
+        "藍牙 USB Remote Wakeup"
+      ],
+      "related": [],
+      "category": "keyboards",
+      "section": "hardware",
+      "slug": "bluez-zmk-keyboard-resume-authentication-failure",
+      "url": "/bluez-zmk-keyboard-resume-authentication-failure/",
+      "source": "src/content/docs/bluez-zmk-keyboard-resume-authentication-failure.md"
     },
     {
       "title": "Brave 與 ChatGPT Desktop 同時崩潰，檢查 earlyoom",
