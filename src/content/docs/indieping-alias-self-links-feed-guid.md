@@ -1,6 +1,6 @@
 ---
 title: IndiePing 別名整合後連結數下降與 Feed GUID 驗證
-description: 別名管理需要同步查詢、scanner 與 Feed；部署時用來源站拆分自我連結，避免將預期筆數下降誤判為資料遺失。
+description: 依來源站驗證 IndiePing 別名、自我連結、Feed GUID，以及舊 RSS 網址的 308 轉址和篩選參數。
 date: 2026-10-21
 tags:
   - indieping
@@ -16,6 +16,7 @@ aliases:
   - self links counted as backlinks
   - Feed GUID changed after alias
   - 部署 smoke 筆數下降自動回退
+  - RSS HTTP 308 被驗收腳本誤判
   - /web/indieping-alias-self-links-feed-guid/
 category: indieping
 ---
@@ -107,3 +108,20 @@ Feed 有 100 筆上限：排除其中 8 筆同站項目後，會補進較舊的�
 2. 筆數差額按來源站拆分後，是否剛好等於應排除的自我連結？
 3. 原始資料是否仍在？保留的外站項目是否沿用 GUID？Feed 上限是否引入較舊項目？
 4. 預期結果是否來自獨立舊版基準？程式與資料庫是否有成套備份可回退？
+
+## 舊 RSS 網址回 308 時怎麼驗收
+
+加入來源排除後，舊版 `.xml` 和別名 Feed 的轉址都要保留重複的 `exclude` 參數。2026-12-11 部署時，canonical Feed 已能正常篩選，但部署主機的 Python 3.10 `urllib.request` 把舊網址預期的 `308 Permanent Redirect` 交給 `HTTPError`。驗收腳本直接失敗，觸發了程式與前端回退。
+
+把第一跳與最終回應分開檢查。以下示例用 canonical domain 的舊 `.xml` 網址。測別名時，每一跳都檢查 `Location`，直到 canonical Feed。
+
+```sh
+origin=https://indieping.example.org
+legacy='/feed/blog.example.org.xml?exclude=source.example.net&exclude=notes.example.net'
+curl -sS -D - -o /dev/null "$origin$legacy"
+curl -fsSL -o /tmp/indieping-filtered.xml -w '%{http_code} %{url_effective}\n' "$origin$legacy"
+```
+
+第一個請求應回 308，`Location` 是 `/feed/blog.example.org?exclude=source.example.net&exclude=notes.example.net`。第二個請求應抵達相同的 canonical 路徑並回 200。接著檢查 XML 中排除的來源是否消失、保留項目的 GUID 是否維持原值，以及 channel 連結和 Atom self URL 是否帶著同一組參數。
+
+當次驗收改成明確檢查 308 與 `Location`，並獨立驗證 canonical Feed 內容。沿用同一份程式重新部署後，主機內部與正式 HTTPS 都通過，也用瀏覽器核對查詢頁複製出的訂閱網址。
