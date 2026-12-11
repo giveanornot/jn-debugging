@@ -295,7 +295,7 @@
       "title": "ZMK 藍牙鍵盤從 Linux 休眠喚醒後重連失敗",
       "description": "BlueZ 對已配對的 Lily58 回報 Authentication failure 時，核對重連紀錄、重建配對，並檢查 USB 藍牙接收器的喚醒能力。",
       "date": "2026-12-10",
-      "status": "fixed",
+      "status": "investigating",
       "system": "Arch Linux",
       "severity": "low",
       "tags": [

@@ -9,7 +9,7 @@ tags:
   - zmk
   - lily58
   - suspend
-status: fixed
+status: investigating
 system: Arch Linux
 severity: low
 aliases:
@@ -65,7 +65,7 @@ bluetoothctl --timeout 10 connect "$KEYBOARD_MAC"
 
 ## 驗證
 
-重配後 BlueZ 顯示 `Paired: yes`、`Connected: yes`，核心建立藍牙鍵盤輸入裝置。桌機進入約 14 秒的 `deep` 休眠，喚醒後約 1 秒重新建立鍵盤輸入裝置，操作者確認可用藍牙打字。整晚休眠與長期穩定性待觀察。
+重配後 BlueZ 顯示 `Paired: yes`、`Connected: yes`，核心建立藍牙鍵盤輸入裝置。桌機進入約 14 秒的 `deep` 休眠，喚醒後約 1 秒重新建立鍵盤輸入裝置，操作者確認可用藍牙打字。後續過夜又復發，長期穩定性尚未確認。
 
 ## 下次先查
 
@@ -77,3 +77,17 @@ readlink -f /sys/class/bluetooth/hci0/device
 ```
 
 本案的 Lily58 有 `WakeAllowed: yes`。接收器的 USB 描述為 `bmAttributes 0xc0`，未宣告 Remote Wakeup，對應的 USB 裝置也沒有 `power/wakeup`。若需以藍牙按鍵喚醒，接收器須支援 USB Remote Wakeup，並在同一台主機驗收實際喚醒。[BlueZ 裝置文件](https://github.com/bluez/bluez/blob/master/doc/org.bluez.Device.rst) · [Linux USB 電源管理文件](https://docs.kernel.org/driver-api/usb/power-management.html)
+
+## 後續：跨主機斷線與 1M PHY 測試
+
+另一台 Linux 主機也出現短暫連上後斷線；BlueZ 仍顯示已配對，並多次出現 `Error reading PNP_ID value: Request attribute has encountered an unlikely error`。鍵盤左半 Reset 後手動連線仍即時斷線。使用者回報需清除鍵盤 profile 並在主機忘記裝置後重配才能恢復；此情況不等於已證實金鑰不同步。
+
+[ZMK issue #3309](https://github.com/zmkfirmware/zmk/issues/3309) 記錄相似的重連和 GATT 錯誤；其中一位使用者在 central 停用 2M 後三次服務重啟均成功重連。可在左半的建置參數加入以下候選，作為實驗而非已證實修復：
+
+```yaml
+cmake-args: >-
+  -DCONFIG_BT_AUTO_PHY_UPDATE=n
+  -DCONFIG_BT_CTLR_PHY_2M=n
+```
+
+若已有 `cmake-args`，將兩行合併進原清單；勿覆蓋其他參數。使用者回報已刷左半，之後主機顯示 BLE 已連線並建立 HID；實際刷入檔案、PHY、兩半按鍵、短休眠與過夜重連尚未驗證。USB 連接時 ZMK 可能優先使用 USB 輸出，不應以此誤判 BLE 打字成功。
