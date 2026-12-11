@@ -1,5 +1,5 @@
 {
-  "count": 126,
+  "count": 127,
   "pages": [
     {
       "title": "3D 列印機送料壓桿按住後仍拔不出線材",
@@ -505,6 +505,30 @@
       "slug": "codex-desktop-cli-runtime-cache",
       "url": "/codex-desktop-cli-runtime-cache/",
       "source": "src/content/docs/codex-desktop-cli-runtime-cache.md"
+    },
+    {
+      "title": "Codex Desktop 每五分鐘出現空白聊天",
+      "description": "用 app-server 的 thread/start 與 turn/start 區分聊天預熱和實際模型回合，並驗證 Linux 套件更新後的本機修補。",
+      "date": "2026-12-11",
+      "status": "fixed",
+      "system": "codex",
+      "severity": "low",
+      "tags": [
+        "codex",
+        "linux",
+        "dpkg"
+      ],
+      "aliases": [
+        "Codex empty session",
+        "thread prewarm",
+        "Codex 空白對話"
+      ],
+      "related": [],
+      "category": "codex",
+      "section": "ai-tools",
+      "slug": "codex-desktop-empty-prewarm-threads",
+      "url": "/codex-desktop-empty-prewarm-threads/",
+      "source": "src/content/docs/codex-desktop-empty-prewarm-threads.md"
     },
     {
       "title": "Browser Extension 連線診斷",
