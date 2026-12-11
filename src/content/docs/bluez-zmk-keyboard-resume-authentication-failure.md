@@ -90,4 +90,12 @@ cmake-args: >-
   -DCONFIG_BT_CTLR_PHY_2M=n
 ```
 
-若已有 `cmake-args`，將兩行合併進原清單；勿覆蓋其他參數。使用者回報已刷左半，之後主機顯示 BLE 已連線並建立 HID；實際刷入檔案、PHY、兩半按鍵、短休眠與過夜重連尚未驗證。USB 連接時 ZMK 可能優先使用 USB 輸出，不應以此誤判 BLE 打字成功。
+將候選參數合併進已有的 `cmake-args` 後，要核對建置日誌和最終 Kconfig。這次左半的建置有警告，`BT_AUTO_PHY_UPDATE` 指定 `n` 後仍解析為 `y`。這項觀察只適用於該次建置，實機當下的韌體版本與協商出的 PHY 仍待驗證。
+
+### 用同一組配對重測
+
+- 筆電重新配對後，先用現有配對主動斷線並重連。兩次立即嘗試都回報 `le-connection-abort-by-local`，約 13 秒後同一組配對仍恢復並建立 HID。單憑這個錯誤無法判定配對失效，需同時看實際斷線原因與後續狀態。
+- 拔掉鍵盤 USB 確認能用藍牙打字，再讓主機短暫進入 `deep`。筆電睡約 10 秒後，喚醒約 4 秒便重新建立藍牙 HID，實測可打字。這次測試僅涵蓋短休眠，跨過鍵盤的 15 分鐘深睡門檻以及過夜仍待驗。
+- 在同一次測試中，筆電藍牙 USB 控制器的 `power/control` 在手動設成 `on` 後，喚醒時又變成 `auto`。比較休眠前後的控制器值和 `/sys/module/btusb/parameters/enable_autosuspend`，確認執行中的設定是否維持。這次即使回到 `auto` 仍成功重連，省電與過往連線失敗的因果關係未定。
+
+若復發，先保留配對並記錄喚醒時間、BlueZ 狀態、控制器是否仍在，以及 HID 是否重新出現。需要分辨逾時與驗證失敗時，再用 `btmon` 擷取當次重連。鍵盤接 USB 時，ZMK 可能優先輸出到 USB，測藍牙輸入時可拔線或切換輸出端點。 [ZMK 連線文件](https://zmk.dev/docs/troubleshooting/connection-issues)
