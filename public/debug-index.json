@@ -1,5 +1,5 @@
 {
-  "count": 127,
+  "count": 128,
   "pages": [
     {
       "title": "3D 列印機送料壓桿按住後仍拔不出線材",
@@ -3224,6 +3224,32 @@
       "slug": "vesktop-vencord-startup-error",
       "url": "/vesktop-vencord-startup-error/",
       "source": "src/content/docs/vesktop-vencord-startup-error.md"
+    },
+    {
+      "title": "Vial／QMK 只能同時按六鍵",
+      "description": "從 USB HID 描述確認六鍵限制，為 RP2040 Lily58 啟用 NKRO，並在刷機前備份 Vial 鍵位。",
+      "date": "2026-12-13",
+      "status": "fixed",
+      "system": "Vial/QMK",
+      "severity": "low",
+      "tags": [
+        "vial",
+        "qmk",
+        "nkro",
+        "rp2040",
+        "lily58"
+      ],
+      "aliases": [
+        "Vial 六鍵無衝",
+        "QMK 6KRO NKRO",
+        "RP2040 Lily58 NKRO Enable"
+      ],
+      "related": [],
+      "category": "keyboards",
+      "section": "hardware",
+      "slug": "vial-qmk-six-key-rollover",
+      "url": "/vial-qmk-six-key-rollover/",
+      "source": "src/content/docs/vial-qmk-six-key-rollover.md"
     },
     {
       "title": "VSCodium Remote SSH 的 Codex extension 卡在送出中",
