@@ -1,5 +1,5 @@
 {
-  "count": 130,
+  "count": 131,
   "pages": [
     {
       "title": "3D 列印機送料壓桿按住後仍拔不出線材",
@@ -3273,6 +3273,34 @@
       "slug": "vesktop-vencord-startup-error",
       "url": "/vesktop-vencord-startup-error/",
       "source": "src/content/docs/vesktop-vencord-startup-error.md"
+    },
+    {
+      "title": "Vial 已編入 Hold On Other Key Press，雙功能鍵仍要等長按",
+      "description": "排查啟用 QMK_SETTINGS 後，Vial 儲存的 Tap-Hold 選項如何決定 Mod-Tap 和 Layer-Tap 行為。",
+      "date": "2026-12-14",
+      "status": "fixed",
+      "system": "Vial-QMK",
+      "severity": "low",
+      "tags": [
+        "vial",
+        "qmk",
+        "tap-hold",
+        "mod-tap",
+        "layer-tap",
+        "rp2040"
+      ],
+      "aliases": [
+        "HOLD_ON_OTHER_KEY_PRESS",
+        "QMK_SETTINGS"
+      ],
+      "related": [
+        "vial-qmk-six-key-rollover"
+      ],
+      "category": "keyboards",
+      "section": "hardware",
+      "slug": "vial-qmk-hold-on-other-key-press",
+      "url": "/vial-qmk-hold-on-other-key-press/",
+      "source": "src/content/docs/vial-qmk-hold-on-other-key-press.md"
     },
     {
       "title": "Vial／QMK 只能同時按六鍵",
