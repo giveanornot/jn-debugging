@@ -1,5 +1,5 @@
 {
-  "count": 128,
+  "count": 130,
   "pages": [
     {
       "title": "3D 列印機送料壓桿按住後仍拔不出線材",
@@ -1462,6 +1462,30 @@
       "source": "src/content/docs/html-pattern-v-flag-hyphen.md"
     },
     {
+      "title": "Hugo 模組升級後仍載入舊版 _vendor",
+      "description": "用 hugo mod graph 和 _vendor/modules.txt 查出實際載入的版本，再重新產生 vendor 並驗證本機預覽。",
+      "date": "2026-12-14",
+      "status": "fixed",
+      "system": "Hugo",
+      "severity": "low",
+      "tags": [
+        "hugo",
+        "hugo-modules",
+        "hugo-theme-stack"
+      ],
+      "aliases": [
+        "Hugo _vendor overrides go.mod",
+        "Hugo mod graph +vendor",
+        "Hugo 主題升級後仍用舊版"
+      ],
+      "related": [],
+      "category": "static-sites",
+      "section": "web",
+      "slug": "hugo-module-stale-vendor",
+      "url": "/hugo-module-stale-vendor/",
+      "source": "src/content/docs/hugo-module-stale-vendor.md"
+    },
+    {
       "title": "Hugo Stack 在停用 JavaScript 時保留手機導覽與基本功能",
       "description": "Hugo Stack 的手機選單預設隱藏且依賴 JavaScript 展開；以 no-js 初始狀態和 HTML fallback 保留可用導覽。",
       "date": "2026-07-29",
@@ -1512,6 +1536,31 @@
       "slug": "hugo-rss-new-post-old-date",
       "url": "/hugo-rss-new-post-old-date/",
       "source": "src/content/docs/hugo-rss-new-post-old-date.md"
+    },
+    {
+      "title": "Hugo Stack 升級後 Artalk 樣式卡在 map.has-key",
+      "description": "Hugo extended 的自訂 Artalk partial 沿用 LibSass，遇到 Stack v4.0.4 的 sass:map 會中止建置。",
+      "date": "2026-12-14",
+      "status": "fixed",
+      "system": "Hugo",
+      "severity": "medium",
+      "tags": [
+        "hugo",
+        "hugo-theme-stack",
+        "artalk",
+        "dart-sass"
+      ],
+      "aliases": [
+        "Artalk toCSS Invalid CSS after map",
+        "Hugo Stack Dart Sass custom comment partial",
+        "Hugo LibSass sass map"
+      ],
+      "related": [],
+      "category": "static-sites",
+      "section": "web",
+      "slug": "hugo-stack-artalk-lib-sass",
+      "url": "/hugo-stack-artalk-lib-sass/",
+      "source": "src/content/docs/hugo-stack-artalk-lib-sass.md"
     },
     {
       "title": "Hugo Stack v4 Gallery 初始化錯誤",
