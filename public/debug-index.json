@@ -1,5 +1,5 @@
 {
-  "count": 131,
+  "count": 132,
   "pages": [
     {
       "title": "3D 列印機送料壓桿按住後仍拔不出線材",
@@ -1561,6 +1561,31 @@
       "slug": "hugo-stack-artalk-lib-sass",
       "url": "/hugo-stack-artalk-lib-sass/",
       "source": "src/content/docs/hugo-stack-artalk-lib-sass.md"
+    },
+    {
+      "title": "Hugo Stack 直式封面被裁切",
+      "description": "用瀏覽器確認 Stack 封面的 CSS 高度上限，讓照片維持原比例並填滿卡片寬度。",
+      "date": "2026-12-14",
+      "status": "fixed",
+      "system": "Hugo",
+      "severity": "low",
+      "tags": [
+        "Hugo",
+        "Stack",
+        "CSS",
+        "響應式圖片"
+      ],
+      "aliases": [
+        "Hugo 封面被裁",
+        "Stack featured image crop",
+        "object-fit cover 直式封面"
+      ],
+      "related": [],
+      "category": "static-sites",
+      "section": "web",
+      "slug": "hugo-stack-cover-image-cropped",
+      "url": "/hugo-stack-cover-image-cropped/",
+      "source": "src/content/docs/hugo-stack-cover-image-cropped.md"
     },
     {
       "title": "Hugo Stack v4 Gallery 初始化錯誤",
