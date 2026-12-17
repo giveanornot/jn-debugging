@@ -1,5 +1,5 @@
 {
-  "count": 132,
+  "count": 133,
   "pages": [
     {
       "title": "3D 列印機送料壓桿按住後仍拔不出線材",
@@ -1957,6 +1957,31 @@
       "slug": "local-first-pwa-deleted-sync-conflict-blocks-publish",
       "url": "/local-first-pwa-deleted-sync-conflict-blocks-publish/",
       "source": "src/content/docs/local-first-pwa-deleted-sync-conflict-blocks-publish.md"
+    },
+    {
+      "title": "Marlin 首層浮空，舊雙線性網格與現場探測不一致",
+      "description": "首層出絲懸空時，對照 G28 後的補償狀態、G30 單點和保存的雙線性網格，再以實印驗證。",
+      "date": "2026-12-18",
+      "status": "fixed",
+      "system": "Marlin 2.0.9.13",
+      "severity": "medium",
+      "tags": [
+        "marlin",
+        "3d-printing",
+        "bed-leveling",
+        "first-layer",
+        "z-probe"
+      ],
+      "aliases": [
+        "Marlin 首層浮空 網格太高",
+        "Bilinear mesh G30 first layer gap"
+      ],
+      "related": [],
+      "category": "3d-printing",
+      "section": "hardware",
+      "slug": "marlin-bilinear-mesh-first-layer-air",
+      "url": "/marlin-bilinear-mesh-first-layer-air/",
+      "source": "src/content/docs/marlin-bilinear-mesh-first-layer-air.md"
     },
     {
       "title": "Marlin 伺服式 Z 探針的 M48 失敗與 Z offset 重校",
