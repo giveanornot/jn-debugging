@@ -1,5 +1,5 @@
 {
-  "count": 133,
+  "count": 134,
   "pages": [
     {
       "title": "3D 列印機送料壓桿按住後仍拔不出線材",
@@ -2657,6 +2657,29 @@
       "slug": "postiz-temporal-worker-startup-orphan-process",
       "url": "/postiz-temporal-worker-startup-orphan-process/",
       "source": "src/content/docs/postiz-temporal-worker-startup-orphan-process.md"
+    },
+    {
+      "title": "Proxmox 升級後開機卡在 nouveau timer stalled",
+      "description": "以 GRUB 暫時停載 nouveau 排除 Proxmox 升級後卡住，再驗證永久開機參數。",
+      "date": "2026-12-21",
+      "status": "fixed",
+      "system": "Proxmox VE",
+      "severity": "high",
+      "tags": [
+        "proxmox",
+        "nouveau",
+        "grub",
+        "linux"
+      ],
+      "aliases": [
+        "nouveau timer stalled"
+      ],
+      "related": [],
+      "category": "session",
+      "section": "desktop",
+      "slug": "proxmox-nouveau-timer-stalled-boot",
+      "url": "/proxmox-nouveau-timer-stalled-boot/",
+      "source": "src/content/docs/proxmox-nouveau-timer-stalled-boot.md"
     },
     {
       "title": "Android PWA 返回鍵直接關閉 browser",
