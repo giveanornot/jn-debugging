@@ -1,7 +1,7 @@
 ---
 title: ZMK 藍牙鍵盤從 Linux 休眠喚醒後重連失敗
 description: BlueZ 對已配對的 Lily58 回報 Authentication failure 時，核對重連紀錄、重建配對，並檢查 USB 藍牙接收器的喚醒能力。
-date: 2026-12-10
+date: 2026-12-23
 category: keyboards
 tags:
   - bluez
@@ -17,6 +17,8 @@ aliases:
   - org.bluez.Reason.Authentication
   - 藍牙鍵盤休眠後無法重連
   - 藍牙 USB Remote Wakeup
+  - ZMK existing bond overwrite disallowed
+  - Security failed level 1 err 4
 ---
 
 ## 快速結論
@@ -99,3 +101,25 @@ cmake-args: >-
 - 在同一次測試中，筆電藍牙 USB 控制器的 `power/control` 在手動設成 `on` 後，喚醒時又變成 `auto`。比較休眠前後的控制器值和 `/sys/module/btusb/parameters/enable_autosuspend`，確認執行中的設定是否維持。這次即使回到 `auto` 仍成功重連，省電與過往連線失敗的因果關係未定。
 
 若復發，先保留配對並記錄喚醒時間、BlueZ 狀態、控制器是否仍在，以及 HID 是否重新出現。需要分辨逾時與驗證失敗時，再用 `btmon` 擷取當次重連。鍵盤接 USB 時，ZMK 可能優先輸出到 USB，測藍牙輸入時可拔線或切換輸出端點。 [ZMK 連線文件](https://zmk.dev/docs/troubleshooting/connection-issues)
+
+
+## 後續：profile 已清除但鍵盤仍拒絕配對
+
+另一個案例中，主機看不到鍵盤的已配對紀錄，鍵盤也已清除目標 profile；重新配對仍回報 `org.bluez.Error.AuthenticationFailed`。手機與鍵盤可互相配對，手機與 Linux 主機也能連線。這只能確認各自有可用的藍牙路徑，不能證明相同的 BLE 鍵盤配對流程正常。
+
+鍵盤的 USB 診斷日誌顯示 `Security failed ... level 1 err 4`；同時 `btmon` 的封包方向顯示鍵盤回傳 `Pairing Failed`，理由為 `Authentication requirements (0x03)`。這些代碼指出安全協商沒有完成，**不足以單獨判定是金鑰不符、profile 未清除，還是協商能力不同**。擷取底層資料可能包含敏感配對資訊，避免公開完整擷取檔。
+
+此案例以同一版 Zephyr 編譯只輸出分支名稱的診斷韌體，未改動配對安全檢查，也沒有輸出金鑰或一般按鍵。鍵盤端在失敗時出現：
+
+```text
+LILY58_DIAG bond_check:existing_bond_overwrite_disallowed
+LILY58_DIAG reject:bond_check
+```
+
+對照該版本的 `update_keys_check()`，這表示鍵盤底層對同一主機仍有舊 bond，安全檢查拒絕以新的配對直接覆蓋。它**沒有證明舊 bond 位於哪個 profile，也沒有證明為何清除後仍留下**。`BT_CLR` 依目前 profile 中的對象執行 `bt_unpair`；若該筆資料屬於其他 profile 或紀錄已脫節，清除另一個 profile 不一定會移除它。[ZMK 的清除實作](https://github.com/zmkfirmware/zmk/blob/603bc3c75759ae59ead26d7e772f91157833a2e8/app/src/ble.c) · [Zephyr 的檢查實作](https://github.com/zmkfirmware/zephyr/blob/10ba6d0cb38bc3d258775d27982f707599320085/subsys/bluetooth/host/smp.c)
+
+處理前先用 ZMK Studio 透過 USB **唯讀**核對實際鍵位；Studio 的儲存鍵位可能與韌體原廠預設不同。本案確認選擇與清除操作確實符合使用者描述，但 Studio 鍵位讀取本身不會顯示目前選中的 profile。不要因原廠鍵位不同就推定操作者按錯。
+
+本案另製作一次性修復韌體，只針對已確認的主機藍牙位址清除相符 profile 與底層 bond，並記錄已執行以避免重啟後再次清除新配對。保留其他主機與分體鍵盤配對是設計目標，經模擬測試，不代表其他裝置均已實機驗證；不要把含特定主機位址的 UF2 直接用在別人設備。除非接受重配所有裝置與可能影響分體左右半，勿以全清除或 settings reset 取代定向診斷。
+
+刷入後，使用者回報連線恢復，BlueZ 顯示 `Paired: yes`、`Bonded: yes`、`Connected: yes`；回刷後再次辨識藍牙 HID。板上實際回刷檔案雜湊、純藍牙打字和長時間穩定性未驗。日誌韌體提高耗電，診斷後應回復正常版並驗證實際輸入。

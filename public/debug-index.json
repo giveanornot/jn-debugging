@@ -1,5 +1,5 @@
 {
-  "count": 134,
+  "count": 135,
   "pages": [
     {
       "title": "3D 列印機送料壓桿按住後仍拔不出線材",
@@ -294,7 +294,7 @@
     {
       "title": "ZMK 藍牙鍵盤從 Linux 休眠喚醒後重連失敗",
       "description": "BlueZ 對已配對的 Lily58 回報 Authentication failure 時，核對重連紀錄、重建配對，並檢查 USB 藍牙接收器的喚醒能力。",
-      "date": "2026-12-10",
+      "date": "2026-12-23",
       "status": "investigating",
       "system": "Arch Linux",
       "severity": "low",
@@ -309,7 +309,9 @@
         "le-connection-abort-by-local",
         "org.bluez.Reason.Authentication",
         "藍牙鍵盤休眠後無法重連",
-        "藍牙 USB Remote Wakeup"
+        "藍牙 USB Remote Wakeup",
+        "ZMK existing bond overwrite disallowed",
+        "Security failed level 1 err 4"
       ],
       "related": [],
       "category": "keyboards",
@@ -2871,6 +2873,32 @@
       "slug": "r2-append-only-sync-slow-incremental",
       "url": "/r2-append-only-sync-slow-incremental/",
       "source": "src/content/docs/r2-append-only-sync-slow-incremental.md"
+    },
+    {
+      "title": "Realtek 藍牙控制器逾時後開關失效或消失",
+      "description": "Realtek USB 藍牙控制器出現 HCI 逾時與 rfkill 封鎖時，區分控制器故障、桌面小程式狀態及裝置配對錯誤。",
+      "date": "2026-12-23",
+      "status": "investigating",
+      "system": "Arch Linux",
+      "severity": "medium",
+      "tags": [
+        "bluetooth",
+        "realtek",
+        "bluez",
+        "rfkill",
+        "usb"
+      ],
+      "aliases": [
+        "Bluetooth HCI command timeout -110",
+        "Bluetooth PowerState off-blocked",
+        "Realtek bluetooth malformed event after USB reset"
+      ],
+      "related": [],
+      "category": "session",
+      "section": "desktop",
+      "slug": "realtek-bluetooth-controller-rfkill-usb-timeout",
+      "url": "/realtek-bluetooth-controller-rfkill-usb-timeout/",
+      "source": "src/content/docs/realtek-bluetooth-controller-rfkill-usb-timeout.md"
     },
     {
       "title": "Remmina VNC 透過 SSH 隧道連線失敗",
