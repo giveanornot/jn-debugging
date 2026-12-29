@@ -62,3 +62,22 @@ docker diff STOPPED_CONTAINER
 3. 逐一校驗 manifest、config 和 layer blob，再核對備份的容器設定。只移除已確認的停用容器與舊映像 tag，保留 volumes。重讀 `df`、確認現行服務健康後再重跑更新。
 
 一次後續維護中，三份舊回復映像連同可寫層已逐一驗證並存到離機 registry。移除原副本及可重建的舊工具鏈後，兩台來源主機共增加約 5.6 GiB 可用空間。前一次因空間不足中止的更新得以完成，新版 HTTP 入口與既有整合設定均已核對。三份舊容器的實際還原啟動未在這次維護中演練。
+
+## `overlay2` 比映像用量大時
+
+`docker system df` 的映像大小、可寫層和 BuildKit 快取不能直接與 `du` 的已配置磁碟區塊相加：圖層可能共用，單位和統計範圍也不同。一次排查中，Docker 根目錄約 47 GiB，其中 `overlay2` 約 43 GiB；容器目錄約 3.7 GiB，大部分是目前與輪替的日誌。先確認儲存驅動與實際掛載，再分別查看目錄、映像、容器和快取：
+
+```sh
+docker info --format '{{.DockerRootDir}} {{.Driver}}'
+findmnt -T /var/lib/docker
+sudo du -xhd1 /var/lib/docker | sort -h
+sudo du -xhd1 /var/lib/docker/overlay2 | sort -h | tail -30
+docker system df -v
+docker buildx du
+```
+
+這組路徑只適用於實際使用 `/var/lib/docker` 和 `overlay2` 的主機。`du` 掃描大目錄可能耗時，也可能造成額外磁碟負載。容器日誌由 Docker 管理，不應直接修改其檔案；要調整既有容器的輪替設定，需按各服務的部署流程重建並驗證。 [Docker JSON 日誌驅動](https://docs.docker.com/engine/logging/drivers/json-file/)
+
+可把映像的 RootFS chain ID 對照 Docker layerdb 的 cache ID，再結合容器 `GraphDriver` 資訊，將可識別的圖層歸類為執行中映像、僅舊容器使用的映像、無容器引用的映像和容器可寫層。共用層只計一次。若某個圖層沒有直接對應，這只能稱為「尚未歸屬」，不能推定是孤兒或安全可刪：它仍可能涉及其他 Docker 或建置中繼資料。本案約 5.8 GiB 暫時無法歸屬，因此沒有手動清除。
+
+若要移除可重新取得的舊映像，先核對登錄站指定平台 manifest 的 config digest 是否等於本機 image ID，保存不可變 manifest digest 和容器設定；還要個別檢查掛載、可寫層與日誌。標籤可能改指其他映像，版本名稱一致不代表內容相同。這項檢查只驗證 manifest 和 config 的對應，不能保證所有 blob 日後仍可取回；實際 pull 與服務還原須另外測試。清理完成後，以 `df` 量實際差額並核對現行服務。
