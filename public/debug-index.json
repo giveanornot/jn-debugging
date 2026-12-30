@@ -1,5 +1,5 @@
 {
-  "count": 135,
+  "count": 136,
   "pages": [
     {
       "title": "3D 列印機送料壓桿按住後仍拔不出線材",
@@ -2445,6 +2445,26 @@
       "slug": "omp-old-bun-path-syntax-error",
       "url": "/omp-old-bun-path-syntax-error/",
       "source": "src/content/docs/omp-old-bun-path-syntax-error.md"
+    },
+    {
+      "title": "Oh My Pi 外掛丟錯後模型請求仍送出",
+      "description": "Oh My Pi 的 provider 請求前外掛失敗不一定阻止請求；用隔離的模擬服務驗證拒絕、fallback 與額外防線。",
+      "date": "2026-12-30",
+      "status": "investigating",
+      "system": "oh-my-pi",
+      "severity": "medium",
+      "tags": [
+        "oh-my-pi",
+        "model-fallback",
+        "extension"
+      ],
+      "aliases": [],
+      "related": [],
+      "category": "agents",
+      "section": "ai-tools",
+      "slug": "omp-provider-hook-error-fallback",
+      "url": "/omp-provider-hook-error-fallback/",
+      "source": "src/content/docs/omp-provider-hook-error-fallback.md"
     },
     {
       "title": "OpenClaw 升級後 Codex 模型顯示 unavailable",
