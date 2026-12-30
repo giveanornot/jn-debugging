@@ -1,5 +1,5 @@
 {
-  "count": 137,
+  "count": 139,
   "pages": [
     {
       "title": "3D 列印機送料壓桿按住後仍拔不出線材",
@@ -2447,6 +2447,31 @@
       "source": "src/content/docs/omp-old-bun-path-syntax-error.md"
     },
     {
+      "title": "Paseo 選 OMP 模型時 Model not found 的 ID 比對排查",
+      "description": "Paseo UI 對 OMP provider 回報 Model not found，但模型實際存在；根因是 Paseo 的模型設定與 OMP 回報的 model ID 不一致及 daemon 快取舊清單。",
+      "date": "2026-12-30",
+      "status": "fixed",
+      "system": "paseo",
+      "severity": "medium",
+      "tags": [
+        "paseo",
+        "omp",
+        "openrouter",
+        "model"
+      ],
+      "aliases": [
+        "Paseo OMP Model not found",
+        "Paseo shownModels model ID",
+        "omp config modelRoles Paseo"
+      ],
+      "related": [],
+      "category": "agents",
+      "section": "ai-tools",
+      "slug": "omp-paseo-model-not-found",
+      "url": "/omp-paseo-model-not-found/",
+      "source": "src/content/docs/omp-paseo-model-not-found.md"
+    },
+    {
       "title": "Oh My Pi 外掛丟錯後模型請求仍送出",
       "description": "Oh My Pi 的 provider 請求前外掛失敗不一定阻止請求；用隔離的模擬服務驗證拒絕、fallback 與額外防線。",
       "date": "2026-12-30",
@@ -2491,6 +2516,30 @@
       "slug": "openclaw-codex-model-provider-migration",
       "url": "/openclaw-codex-model-provider-migration/",
       "source": "src/content/docs/openclaw-codex-model-provider-migration.md"
+    },
+    {
+      "title": "Paseo plugin 裝好卻一直 disabled 的全域開關",
+      "description": "paseo plugin add 成功、單條目 enabled 也為 true，但 status 永遠 disabled，reload 報 Plugins are globally disabled；根因是 config.json 缺最外層 pluginsEnabled 欄位。",
+      "date": "2026-12-30",
+      "status": "fixed",
+      "system": "paseo",
+      "severity": "low",
+      "tags": [
+        "paseo",
+        "plugin",
+        "config"
+      ],
+      "aliases": [
+        "Paseo Plugins are globally disabled",
+        "paseo pluginsEnabled config.json",
+        "paseo plugin status disabled"
+      ],
+      "related": [],
+      "category": "agents",
+      "section": "ai-tools",
+      "slug": "paseo-plugin-globally-disabled",
+      "url": "/paseo-plugin-globally-disabled/",
+      "source": "src/content/docs/paseo-plugin-globally-disabled.md"
     },
     {
       "title": "PipeWire 把 DroidCam Loopback 選成預設，Focusrite 語音沒有聲音",
