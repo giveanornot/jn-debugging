@@ -1,5 +1,5 @@
 {
-  "count": 136,
+  "count": 137,
   "pages": [
     {
       "title": "3D 列印機送料壓桿按住後仍拔不出線材",
@@ -3179,6 +3179,32 @@
       "slug": "starlight-dev-server-stale-content",
       "url": "/starlight-dev-server-stale-content/",
       "source": "src/content/docs/starlight-dev-server-stale-content.md"
+    },
+    {
+      "title": "Sveltia preSave 找不到待存圖片與 JPEG 被誤判為 PNG",
+      "description": "Sveltia 0.253.1 自訂欄位在 preSave 讀取新圖片時，須分清最終路徑、編輯中資產與沒有 MIME 前綴的 Base64。",
+      "date": "2026-10-28",
+      "status": "fixed",
+      "system": "sveltia-cms",
+      "severity": "medium",
+      "tags": [
+        "sveltia",
+        "cms",
+        "image",
+        "base64"
+      ],
+      "aliases": [
+        "Sveltia getAsset pending upload",
+        "Sveltia toBase64 JPEG MIME",
+        "Sveltia preSave image final path",
+        "/web/sveltia-presave-pending-image-base64/"
+      ],
+      "related": [],
+      "category": "static-sites",
+      "section": "web",
+      "slug": "sveltia-presave-pending-image-base64",
+      "url": "/sveltia-presave-pending-image-base64/",
+      "source": "src/content/docs/sveltia-presave-pending-image-base64.md"
     },
     {
       "title": "Tailscale 接管 DNS 後查詢未必經過 Pi-hole",

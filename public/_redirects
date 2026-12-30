@@ -235,6 +235,7 @@
 /og/web/rsshub-dcard-json-ld.png /og/rsshub-dcard-json-ld.png 301
 /og/web/rsshub-private-ip-feed-url.png /og/rsshub-private-ip-feed-url.png 301
 /og/web/starlight-dev-server-stale-content.png /og/starlight-dev-server-stale-content.png 301
+/og/web/sveltia-presave-pending-image-base64.png /og/sveltia-presave-pending-image-base64.png 301
 /og/web/threads-oauth-redirect-uri-user-id.png /og/threads-oauth-redirect-uri-user-id.png 301
 /og/web/wrangler-remote-device-login.png /og/wrangler-remote-device-login.png 301
 /og/web/youtube-home-hidden-undistracted.png /og/youtube-home-hidden-undistracted.png 301
@@ -296,6 +297,8 @@
 /web/rsshub-private-ip-feed-url/ /rsshub-private-ip-feed-url/ 301
 /web/starlight-dev-server-stale-content /starlight-dev-server-stale-content/ 301
 /web/starlight-dev-server-stale-content/ /starlight-dev-server-stale-content/ 301
+/web/sveltia-presave-pending-image-base64 /sveltia-presave-pending-image-base64/ 301
+/web/sveltia-presave-pending-image-base64/ /sveltia-presave-pending-image-base64/ 301
 /web/threads-oauth-redirect-uri-user-id /threads-oauth-redirect-uri-user-id/ 301
 /web/threads-oauth-redirect-uri-user-id/ /threads-oauth-redirect-uri-user-id/ 301
 /web/wrangler-remote-device-login /wrangler-remote-device-login/ 301
