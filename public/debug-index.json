@@ -1,5 +1,5 @@
 {
-  "count": 139,
+  "count": 140,
   "pages": [
     {
       "title": "3D 列印機送料壓桿按住後仍拔不出線材",
@@ -3017,6 +3017,29 @@
       "slug": "rime-fcitx-reset",
       "url": "/rime-fcitx-reset/",
       "source": "src/content/docs/rime-fcitx-reset.md"
+    },
+    {
+      "title": "路由器重開後 WAN 用量 API 整天回傳 503",
+      "description": "比對 WAN 快照與 uptime，辨識計數器重置，回傳明確標示起點的不完整用量。",
+      "date": "2026-12-31",
+      "status": "fixed",
+      "system": "WAN usage API",
+      "severity": "low",
+      "tags": [
+        "router",
+        "monitoring",
+        "systemd",
+        "WAN"
+      ],
+      "aliases": [
+        "router counter reset partial usage"
+      ],
+      "related": [],
+      "category": "network",
+      "section": "server",
+      "slug": "router-wan-counter-reset-partial-usage",
+      "url": "/router-wan-counter-reset-partial-usage/",
+      "source": "src/content/docs/router-wan-counter-reset-partial-usage.md"
     },
     {
       "title": "RP2040 Pro Micro GP26–GP29 上拉失效與 Vial 回到 BOOTSEL",
