@@ -1,5 +1,5 @@
 {
-  "count": 140,
+  "count": 141,
   "pages": [
     {
       "title": "3D 列印機送料壓桿按住後仍拔不出線材",
@@ -290,6 +290,31 @@
       "slug": "astro-starlight-article-schema-og-image",
       "url": "/astro-starlight-article-schema-og-image/",
       "source": "src/content/docs/astro-starlight-article-schema-og-image.md"
+    },
+    {
+      "title": "Beszel 容器看不到 systemd 服務：AppArmor 擋住 D-Bus",
+      "description": "Beszel agent 已掛載 system D-Bus socket，但服務清單空白時，從 AppArmor 日誌辨識拒絕並以低權限原生 agent 補足。",
+      "date": "2026-12-31",
+      "status": "fixed",
+      "system": "Beszel",
+      "severity": "medium",
+      "tags": [
+        "beszel",
+        "docker",
+        "systemd",
+        "apparmor",
+        "dbus"
+      ],
+      "aliases": [
+        "Beszel systemd services missing",
+        "docker-default dbus Hello denied"
+      ],
+      "related": [],
+      "category": "containers",
+      "section": "server",
+      "slug": "beszel-docker-systemd-dbus-apparmor",
+      "url": "/beszel-docker-systemd-dbus-apparmor/",
+      "source": "src/content/docs/beszel-docker-systemd-dbus-apparmor.md"
     },
     {
       "title": "ZMK 藍牙鍵盤從 Linux 休眠喚醒後重連失敗",
