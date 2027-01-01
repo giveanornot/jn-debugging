@@ -1,5 +1,5 @@
 {
-  "count": 141,
+  "count": 143,
   "pages": [
     {
       "title": "3D 列印機送料壓桿按住後仍拔不出線材",
@@ -1053,6 +1053,55 @@
       "slug": "cosmos-letsencrypt-renewal-stale-domain",
       "url": "/cosmos-letsencrypt-renewal-stale-domain/",
       "source": "src/content/docs/cosmos-letsencrypt-renewal-stale-domain.md"
+    },
+    {
+      "title": "CrowdSec 容器離線重啟時卡在線上版本查詢",
+      "description": "CrowdSec 1.8.1 的 cscli hub 操作可能查詢版本服務；固定匹配映像的 hub branch 後，以隔離無網容器驗證啟動。",
+      "date": "2027-01-01",
+      "status": "fixed",
+      "system": "crowdsec",
+      "severity": "medium",
+      "tags": [
+        "crowdsec",
+        "docker",
+        "offline",
+        "reverse-proxy"
+      ],
+      "aliases": [
+        "crowdsec version.crowdsec.net offline restart",
+        "cscli unable to retrieve latest crowdsec version"
+      ],
+      "related": [],
+      "category": "containers",
+      "section": "server",
+      "slug": "crowdsec-offline-restart-hub-version-lookup",
+      "url": "/crowdsec-offline-restart-hub-version-lookup/",
+      "source": "src/content/docs/crowdsec-offline-restart-hub-version-lookup.md"
+    },
+    {
+      "title": "CrowdSec 誤把正常快取請求當爬蟲，Traefik 多站回 403",
+      "description": "對照 Traefik 上游狀態、CrowdSec decision 與實際來源 IP，找出 NewsBlur 快取請求造成的跨站誤封。",
+      "date": "2027-01-01",
+      "status": "fixed",
+      "system": "crowdsec",
+      "severity": "medium",
+      "tags": [
+        "crowdsec",
+        "traefik",
+        "newsblur",
+        "tailscale",
+        "http-403"
+      ],
+      "aliases": [
+        "CrowdSec http-crawl-non_statics 302 304 false positive",
+        "Traefik CrowdSec browser 403 after NewsBlur"
+      ],
+      "related": [],
+      "category": "proxy",
+      "section": "server",
+      "slug": "crowdsec-traefik-cached-requests-false-ban",
+      "url": "/crowdsec-traefik-cached-requests-false-ban/",
+      "source": "src/content/docs/crowdsec-traefik-cached-requests-false-ban.md"
     },
     {
       "title": "CSS 跑馬燈每輪結尾突然跳回起點",
