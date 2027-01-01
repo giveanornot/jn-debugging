@@ -1,5 +1,5 @@
 {
-  "count": 143,
+  "count": 144,
   "pages": [
     {
       "title": "3D 列印機送料壓桿按住後仍拔不出線材",
@@ -98,6 +98,30 @@
       "slug": "arch-aur-lib32-jack2-pipewire-conflict",
       "url": "/arch-aur-lib32-jack2-pipewire-conflict/",
       "source": "src/content/docs/arch-aur-lib32-jack2-pipewire-conflict.md"
+    },
+    {
+      "title": "Arch 更新時 lib32-libarchive 鎖住舊版 libarchive",
+      "description": "AUR 32 位元套件要求舊版 libarchive，先建置新版並將兩套件放入同一筆交易，再完成系統升級。",
+      "date": "2027-01-01",
+      "status": "fixed",
+      "system": "desktop",
+      "severity": "medium",
+      "tags": [
+        "arch-linux",
+        "aur",
+        "pacman",
+        "libarchive"
+      ],
+      "aliases": [
+        "installing libarchive breaks dependency required by lib32-libarchive",
+        "libarchive lib32-libarchive could not satisfy dependencies"
+      ],
+      "related": [],
+      "category": "packages",
+      "section": "desktop",
+      "slug": "arch-aur-lib32-libarchive-version-conflict",
+      "url": "/arch-aur-lib32-libarchive-version-conflict/",
+      "source": "src/content/docs/arch-aur-lib32-libarchive-version-conflict.md"
     },
     {
       "title": "Arch Linux ELAN 指紋辨識在 COSMIC 鎖定畫面失效",
